@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   VectorSkills design tokens.
+   Mirrors the design system: warm paper, ink black, one orange.
+   Every value here is the single source of truth — change it once and
+   it changes everywhere, because nothing in the components is hard-coded.
+   ------------------------------------------------------------------ */
+@theme {
+  /* Colour -------------------------------------------------------- */
+  --color-paper: #fef9f5; /* page background — never pure white */
+  --color-paper-raised: #ffffff; /* cards lifted off the page */
+  --color-paper-sunken: #f6efe7; /* alternating bands, wells */
+
+  --color-brand: #f87000; /* fills only — fails AA as text */
+  --color-brand-strong: #a84700; /* orange that has to be READ (5.6:1) */
+  --color-brand-soft: #ffd2a8; /* highlight marker, progress fill */
+  --color-brand-tint: #fff1e3; /* icon wells, soft washes */
+
+  --color-ink: #14181b; /* headlines, and text on brand (6.2:1) */
+  --color-ink-body: #3a4148; /* paragraphs (9.9:1) */
+  --color-ink-muted: #5e666e; /* captions — lightest text allowed */
+  --color-ink-inverse: #f6f0e9; /* text on ink */
+  --color-ink-dim: #a9b2ba; /* muted text on ink */
+  --color-ink-soft: #c9d0d7; /* body text on ink */
+
+  --color-line: #e8dfd4;
+  --color-line-strong: #cbbdac;
+  --color-line-dark: #2a3138;
+
+  --color-success: #0e7a5f;
+  --color-alert: #b3261e;
+  --color-info: #1c5ba8;
+
+  /* Type ---------------------------------------------------------- */
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-hand: var(--font-caveat), "Bradley Hand", cursive;
+
+  /* Shape --------------------------------------------------------- */
+  --radius-btn: 14px;
+  --radius-card: 22px;
+  --radius-panel: 32px;
+
+  /* The marker-stamp shadow: flat offset, no blur. The signature. */
+  --shadow-stamp: 0 4px 0 var(--color-ink);
+  --shadow-stamp-lg: 0 6px 0 var(--color-ink);
+  --shadow-stamp-soft: 0 10px 0 var(--color-brand-soft);
+  --shadow-stamp-brand: 0 14px 0 var(--color-brand);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink-body);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Headlines are blocks, not airy lines. */
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    color: var(--color-ink);
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  /* Every interactive element gets the same ring. */
+  :focus-visible {
+    outline: 2px solid var(--color-brand-strong);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* The one signature text treatment: a marker block behind a word. */
+  /*
+    Inline + clone so a highlight that wraps paints one block per line
+    instead of one big rectangle behind both. The rotation only kicks in
+    once there is room for the phrase to sit on a single line.
+  */
+  .marker {
+    background-color: var(--color-brand-soft);
+    border-radius: 8px;
+    padding: 0 0.3em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  @media (min-width: 640px) {
+    .marker {
+      display: inline-block;
+      transform: rotate(-1.2deg);
+    }
+  }
+}

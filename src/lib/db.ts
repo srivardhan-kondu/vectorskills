@@ -43,10 +43,18 @@ export async function ensureStudentsSchema(): Promise<void> {
           referred_by TEXT,
           referral_count INTEGER NOT NULL DEFAULT 0,
           notes TEXT NOT NULL DEFAULT '',
+          password_hash TEXT,
+          auth_provider TEXT NOT NULL DEFAULT 'waitlist',
+          google_id TEXT UNIQUE,
+          avatar_url TEXT NOT NULL DEFAULT '',
           created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
           updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
         )
       `;
+      await sql`ALTER TABLE students ADD COLUMN IF NOT EXISTS password_hash TEXT`;
+      await sql`ALTER TABLE students ADD COLUMN IF NOT EXISTS auth_provider TEXT NOT NULL DEFAULT 'waitlist'`;
+      await sql`ALTER TABLE students ADD COLUMN IF NOT EXISTS google_id TEXT UNIQUE`;
+      await sql`ALTER TABLE students ADD COLUMN IF NOT EXISTS avatar_url TEXT NOT NULL DEFAULT ''`;
       await sql`CREATE INDEX IF NOT EXISTS students_status_idx ON students (status)`;
       await sql`CREATE INDEX IF NOT EXISTS students_created_at_idx ON students (created_at DESC)`;
     })().catch((err) => {

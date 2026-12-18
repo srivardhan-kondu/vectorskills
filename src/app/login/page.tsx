@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { StudentLoginForm } from "@/components/auth/StudentLoginForm";
-import { getCurrentStudent } from "@/lib/student-auth";
+import { StudentAuthCard } from "@/components/auth/StudentAuthCard";
+import {
+  getCurrentStudent,
+  isGoogleOAuthConfigured,
+} from "@/lib/student-auth";
 
 export const metadata: Metadata = {
   title: "Log in",
@@ -13,9 +16,9 @@ export const dynamic = "force-dynamic";
 export default async function LoginPage({
   searchParams,
 }: {
-  searchParams: Promise<{ next?: string }>;
+  searchParams: Promise<{ next?: string; error?: string }>;
 }) {
-  const { next } = await searchParams;
+  const { next, error } = await searchParams;
   const safeNext =
     typeof next === "string" && next.startsWith("/") && !next.startsWith("//")
       ? next
@@ -26,5 +29,12 @@ export default async function LoginPage({
     redirect(safeNext);
   }
 
-  return <StudentLoginForm nextPath={safeNext} />;
+  return (
+    <StudentAuthCard
+      initialMode="login"
+      nextPath={safeNext}
+      initialError={typeof error === "string" ? error : ""}
+      googleConfigured={isGoogleOAuthConfigured()}
+    />
+  );
 }

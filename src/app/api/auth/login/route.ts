@@ -6,7 +6,7 @@ import {
   getStudentCookieOptions,
   toSessionStudent,
 } from "@/lib/student-auth";
-import { getStudentByEmail } from "@/lib/students";
+import { authenticateStudentWithPassword } from "@/lib/students";
 
 export async function POST(request: Request) {
   let body: Record<string, unknown>;
@@ -28,9 +28,17 @@ export async function POST(request: Request) {
   }
 
   const email = String(body.email ?? "").trim().toLowerCase();
+  const password = String(body.password ?? "");
+
   if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
     return NextResponse.json(
       { error: "Please enter a valid email address." },
+      { status: 400 },
+    );
+  }
+  if (!password) {
+    return NextResponse.json(
+      { error: "Please enter your password." },
       { status: 400 },
     );
   }
@@ -46,22 +54,47 @@ export async function POST(request: Request) {
   }
 
   try {
-    const student = await getStudentByEmail(email);
-    if (!student) {
+    const result = await authenticateStudentWithPassword(email, password);
+    if (!result.ok) {
+      if (result.reason === "google_only") {
+        return NextResponse.json(
+          {
+            error:
+              "This account uses Google sign-in. Click Continue with Google above, or Sign up to add a password.",
+          },
+          { status: 401 },
+        );
+      }
+      if (result.reason === "no_password") {
+        return NextResponse.json(
+          {
+            error:
+              "You're on the waitlist without a password yet. Switch to Sign up with this email or Continue with Google.",
+            suggestSignup: true,
+          },
+          { status: 401 },
+        );
+      }
+      if (result.reason === "not_found") {
+        return NextResponse.json(
+          {
+            error:
+              "No account found for that email. Sign up or Continue with Google to get started.",
+            suggestSignup: true,
+          },
+          { status: 401 },
+        );
+      }
       return NextResponse.json(
-        {
-          error:
-            "We couldn't find that email on Cohort 01 yet. Join the waitlist first, or open the demo preview.",
-          notFound: true,
-        },
-        { status: 404 },
+        { error: "Incorrect email or password." },
+        { status: 401 },
       );
     }
 
-    const token = createStudentSessionToken(student.id, false);
+    const token = createStudentSessionToken(result.student.id, false);
     const res = NextResponse.json({
       ok: true,
-      student: toSessionStudent(student),
+      student: toSessionStudent(result.student),
     });
     res.cookies.set(
       getStudentCookieOptions().name,

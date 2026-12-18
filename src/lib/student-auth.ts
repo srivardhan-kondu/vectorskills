@@ -2,10 +2,24 @@ import crypto from "node:crypto";
 import { cookies } from "next/headers";
 import { isDatabaseConfigured } from "@/lib/db";
 import { getStudentById } from "@/lib/students";
-import type { StudentRecord, StudentStatus } from "@/lib/student-types";
+import type {
+  AuthProvider,
+  StudentRecord,
+  StudentStatus,
+} from "@/lib/student-types";
 
 export const STUDENT_COOKIE_NAME = "vs_student_session";
+export const GOOGLE_STATE_COOKIE = "vs_google_oauth_state";
 const SESSION_MAX_AGE_SECONDS = 60 * 60 * 24 * 14;
+
+export function getRequestOrigin(request: Request): string {
+  const forwardedHost = request.headers.get("x-forwarded-host");
+  const forwardedProto = request.headers.get("x-forwarded-proto") ?? "https";
+  if (forwardedHost) {
+    return `${forwardedProto}://${forwardedHost}`;
+  }
+  return new URL(request.url).origin;
+}
 
 export type SessionStudent = {
   id: number;
@@ -20,7 +34,16 @@ export type SessionStudent = {
   status: StudentStatus;
   position: number | null;
   referralCode: string | null;
+  authProvider: AuthProvider;
+  avatarUrl: string;
 };
+
+export function isGoogleOAuthConfigured(): boolean {
+  return Boolean(
+    process.env.GOOGLE_CLIENT_ID?.trim() &&
+      process.env.GOOGLE_CLIENT_SECRET?.trim(),
+  );
+}
 
 export function computeInitials(name: string): string {
   const parts = name
@@ -47,6 +70,8 @@ export function toSessionStudent(record: StudentRecord): SessionStudent {
     status: record.status,
     position: record.position,
     referralCode: record.referralCode,
+    authProvider: record.authProvider,
+    avatarUrl: record.avatarUrl,
   };
 }
 
@@ -63,6 +88,8 @@ export const DEMO_STUDENT: SessionStudent = {
   status: "enrolled",
   position: 1,
   referralCode: "VSDEMO",
+  authProvider: "waitlist",
+  avatarUrl: "",
 };
 
 function getSigningSecret(): string {

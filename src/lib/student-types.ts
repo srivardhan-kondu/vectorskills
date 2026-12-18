@@ -7,6 +7,8 @@ export const STUDENT_STATUSES = [
 
 export type StudentStatus = (typeof STUDENT_STATUSES)[number];
 
+export type AuthProvider = "waitlist" | "email" | "google";
+
 export type StudentRecord = {
   id: number;
   position: number;
@@ -20,6 +22,8 @@ export type StudentRecord = {
   referredBy: string | null;
   referralCount: number;
   notes: string;
+  authProvider: AuthProvider;
+  avatarUrl: string;
   createdAt: string;
   updatedAt: string;
 };

@@ -82,6 +82,12 @@ export function SiteHeader() {
           >
             Log in
           </Link>
+          <Link
+            href="/signup"
+            className="text-[15px] font-semibold text-ink hover:text-brand-strong"
+          >
+            Sign up
+          </Link>
           <Button href="/waitlist" size="sm">
             Join the waitlist
           </Button>
@@ -109,7 +115,11 @@ export function SiteHeader() {
           className="border-t border-line bg-paper px-6 py-4 md:hidden"
         >
           <ul className="flex flex-col gap-1">
-            {[...nav, { label: "Log in", href: "/login" }].map((item) => (
+            {[
+              ...nav,
+              { label: "Log in", href: "/login" },
+              { label: "Sign up", href: "/signup" },
+            ].map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}

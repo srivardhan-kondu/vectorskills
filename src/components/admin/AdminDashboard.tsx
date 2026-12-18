@@ -504,7 +504,14 @@ export function AdminDashboard({
                             #{student.position}
                           </td>
                           <td className="px-4 py-3.5">
-                            <p className="font-bold text-ink">{student.name}</p>
+                            <div className="flex items-center gap-2">
+                              <p className="font-bold text-ink">{student.name}</p>
+                              {student.authProvider !== "waitlist" ? (
+                                <span className="rounded-full bg-paper-sunken px-2 py-0.5 text-[10px] font-bold uppercase text-ink-muted">
+                                  {student.authProvider}
+                                </span>
+                              ) : null}
+                            </div>
                             <p className="text-xs text-ink-muted">{student.email}</p>
                             {student.college ? (
                               <p className="mt-0.5 text-xs text-ink-body">

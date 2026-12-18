@@ -40,6 +40,7 @@ export function StudentProfileForm({
     initialStudent.track || "GenAI fundamentals",
   );
   const [saving, setSaving] = useState(false);
+  const [avatarFailed, setAvatarFailed] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [copied, setCopied] = useState(false);
@@ -101,8 +102,18 @@ export function StudentProfileForm({
 
       <div className="grid gap-6 md:grid-cols-[280px_1fr]">
         <Card className="p-6 text-center">
-          <div className="mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-full border-2 border-ink bg-brand text-2xl font-extrabold text-ink">
-            {student.initials}
+          <div className="mx-auto mb-4 flex h-20 w-20 items-center justify-center overflow-hidden rounded-full border-2 border-ink bg-brand text-2xl font-extrabold text-ink">
+            {student.avatarUrl && !avatarFailed ? (
+              <img
+                src={student.avatarUrl}
+                alt={student.name}
+                referrerPolicy="no-referrer"
+                onError={() => setAvatarFailed(true)}
+                className="h-full w-full object-cover"
+              />
+            ) : (
+              student.initials
+            )}
           </div>
           <p className="text-lg font-extrabold text-ink">{student.name}</p>
           <p className="mb-3 text-sm text-ink-muted">{student.email}</p>

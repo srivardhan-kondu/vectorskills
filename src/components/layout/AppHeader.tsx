@@ -23,6 +23,7 @@ export function AppHeader({
 }) {
   const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [avatarFailed, setAvatarFailed] = useState(false);
   const menuRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -89,9 +90,19 @@ export function AppHeader({
               aria-expanded={menuOpen}
               aria-haspopup="menu"
               aria-label={`Open profile menu for ${student.name}`}
-              className="flex h-9.5 w-9.5 items-center justify-center rounded-full border-2 border-ink bg-brand text-sm font-extrabold text-ink transition-transform duration-[80ms] ease-out hover:-translate-y-0.5 active:translate-y-0.5"
+              className="flex h-9.5 w-9.5 items-center justify-center overflow-hidden rounded-full border-2 border-ink bg-brand text-sm font-extrabold text-ink transition-transform duration-[80ms] ease-out hover:-translate-y-0.5 active:translate-y-0.5"
             >
-              {student.initials}
+              {student.avatarUrl && !avatarFailed ? (
+                <img
+                  src={student.avatarUrl}
+                  alt={student.name}
+                  referrerPolicy="no-referrer"
+                  onError={() => setAvatarFailed(true)}
+                  className="h-full w-full object-cover"
+                />
+              ) : (
+                student.initials
+              )}
             </button>
 
             {menuOpen ? (

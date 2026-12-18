@@ -55,7 +55,7 @@ export function Hero() {
           />
         </div>
 
-        <Card className="absolute bottom-12 -left-5 hidden max-w-[250px] p-4 shadow-[0_10px_24px_rgba(20,24,27,0.12)] sm:block">
+        <Card className="hero-float-card absolute bottom-12 -left-5 hidden max-w-[250px] p-4 shadow-[0_10px_24px_rgba(20,24,27,0.12)] sm:block">
           <p className="mb-1 text-[11px] font-bold tracking-[0.1em] text-brand-strong uppercase">
             Project 03 · shipped
           </p>

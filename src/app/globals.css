@@ -42,6 +42,9 @@
   --radius-card: 22px;
   --radius-panel: 32px;
 
+  /* Motion -------------------------------------------------------- */
+  --ease-snap: cubic-bezier(0.22, 1.28, 0.36, 1);
+
   /* The marker-stamp shadow: flat offset, no blur. The signature. */
   --shadow-stamp: 0 4px 0 var(--color-ink);
   --shadow-stamp-lg: 0 6px 0 var(--color-ink);
@@ -85,9 +88,51 @@
     *::before,
     *::after {
       animation-duration: 0.01ms !important;
+      animation-delay: 0ms !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
+      transition-delay: 0ms !important;
     }
+  }
+}
+
+@keyframes marker-wipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes hero-card-snap {
+  from {
+    opacity: 0;
+    transform: translate3d(20px, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes card-stamp-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes check-draw {
+  from {
+    stroke-dashoffset: 32;
+  }
+  to {
+    stroke-dashoffset: 0;
   }
 }
 
@@ -104,6 +149,7 @@
     padding: 0 0.3em;
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
+    animation: marker-wipe 400ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
   @media (min-width: 640px) {
@@ -111,5 +157,19 @@
       display: inline-block;
       transform: rotate(-1.2deg);
     }
+  }
+
+  .hero-float-card {
+    animation: hero-card-snap 320ms var(--ease-snap) 300ms both;
+  }
+
+  .waitlist-stamp-in {
+    animation: card-stamp-in 240ms var(--ease-snap) both;
+  }
+
+  .check-draw-path {
+    stroke-dasharray: 32;
+    stroke-dashoffset: 0;
+    animation: check-draw 280ms ease-out both;
   }
 }

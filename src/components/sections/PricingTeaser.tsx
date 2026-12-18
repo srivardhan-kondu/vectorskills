@@ -1,19 +1,21 @@
 import { Button } from "@/components/ui/Button";
+import { Reveal, SwooshUnderline } from "@/components/ui/Motion";
 import { Card, SectionLabel } from "@/components/ui/Primitives";
 import { site } from "@/lib/site";
 
 export function PricingTeaser() {
   return (
     <section className="mx-auto max-w-7xl px-6 pt-6 pb-24">
-      <div className="mb-11 text-center">
+      <Reveal className="mb-11 text-center">
         <SectionLabel>Pricing</SectionLabel>
         <h2 className="mb-3 text-4xl leading-tight font-extrabold lg:text-[46px]">
           Student pricing, no asterisks
         </h2>
+        <SwooshUnderline className="mx-auto mb-3" />
         <p className="text-[17px] leading-7 text-ink-muted">
           One payment or EMI. Same course either way.
         </p>
-      </div>
+      </Reveal>
 
       <div className="mx-auto grid max-w-3xl gap-6 md:grid-cols-2">
         <Card className="p-8">

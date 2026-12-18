@@ -1,11 +1,14 @@
+import { Reveal } from "@/components/ui/Motion";
 import { comparison } from "@/lib/content";
 
 export function ComparisonTable() {
   return (
     <section className="mx-auto max-w-5xl px-6 pb-20">
-      <h2 className="mb-7 text-[34px] leading-10 font-extrabold tracking-tight">
-        Line by line
-      </h2>
+      <Reveal>
+        <h2 className="mb-7 text-[34px] leading-10 font-extrabold tracking-tight">
+          Line by line
+        </h2>
+      </Reveal>
 
       <div className="overflow-x-auto">
         <table className="w-full min-w-[640px] overflow-clip rounded-card border-2 border-ink border-separate border-spacing-0 bg-paper-raised">

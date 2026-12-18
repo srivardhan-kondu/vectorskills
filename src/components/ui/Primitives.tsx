@@ -1,4 +1,5 @@
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
+export { Scribble } from "@/components/ui/Scribble";
 
 /** The default surface: 2px drawn ink outline, generous radius. */
 export function Card({
@@ -64,24 +65,6 @@ export function Pill({
     <span
       className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-bold tracking-[0.06em] uppercase ${tones[tone]} ${className}`}
     >
-      {children}
-    </span>
-  );
-}
-
-/** Handwritten accent. One or two phrases a page — never a sentence. */
-export function Scribble({
-  children,
-  size = "md",
-  className = "",
-}: {
-  children: ReactNode;
-  size?: "sm" | "md" | "lg";
-  className?: string;
-}) {
-  const sizes = { sm: "text-[22px]", md: "text-[26px]", lg: "text-3xl" } as const;
-  return (
-    <span className={`font-hand font-bold text-brand-strong ${sizes[size]} ${className}`}>
       {children}
     </span>
   );

@@ -5,15 +5,17 @@ type Variant = "primary" | "secondary" | "dark" | "ghost";
 type Size = "md" | "sm";
 
 const base =
-  "inline-flex items-center justify-center gap-2 font-bold rounded-btn border-2 transition-transform duration-150 ease-out no-underline";
+  "inline-flex items-center justify-center gap-2 font-bold rounded-btn border-2 transition-[transform,box-shadow,background-color,color] duration-[80ms] ease-out no-underline";
 
 const variants: Record<Variant, string> = {
   /* Orange fill + INK text. White on this orange is 2.9:1 and fails AA. */
   primary:
-    "bg-brand text-ink border-ink shadow-stamp hover:-translate-y-0.5 hover:shadow-stamp-lg",
-  secondary: "bg-transparent text-ink border-ink hover:bg-brand-tint",
-  dark: "bg-ink text-paper border-ink hover:bg-black",
-  ghost: "bg-transparent text-brand-strong border-transparent underline hover:text-ink",
+    "bg-brand text-ink border-ink shadow-stamp hover:-translate-y-0.5 hover:shadow-stamp-lg active:translate-y-1 active:shadow-none",
+  secondary:
+    "bg-transparent text-ink border-ink hover:bg-brand-tint active:translate-y-0.5",
+  dark: "bg-ink text-paper border-ink hover:bg-black active:translate-y-0.5",
+  ghost:
+    "bg-transparent text-brand-strong border-transparent underline hover:text-ink active:translate-y-0.5",
 };
 
 const sizes: Record<Size, string> = {

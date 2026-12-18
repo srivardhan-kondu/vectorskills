@@ -5,6 +5,7 @@ import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { Button } from "@/components/ui/Button";
 import { CheckIcon } from "@/components/ui/Icons";
+import { Reveal, SwooshUnderline } from "@/components/ui/Motion";
 import {
   Card,
   CheckRow,
@@ -163,10 +164,13 @@ export default function CoursePage() {
         <section className="bg-paper-sunken px-6 py-20">
           <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-12">
             <div className="min-w-0 flex-[999_1_460px]">
-              <SectionLabel>At the end</SectionLabel>
-              <h2 className="mb-4 text-4xl leading-tight font-extrabold">
-                A certificate that links to the work
-              </h2>
+              <Reveal>
+                <SectionLabel>At the end</SectionLabel>
+                <h2 className="mb-4 text-4xl leading-tight font-extrabold">
+                  A certificate that links to the work
+                </h2>
+                <SwooshUnderline className="mb-4" />
+              </Reveal>
               <p className="mb-6 max-w-[520px] text-[17px] leading-7 text-ink-body">
                 Anyone who opens it sees the six projects, the capstone case study
                 and the mentor review — not just your name in a serif font.

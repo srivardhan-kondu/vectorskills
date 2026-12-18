@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { MenuIcon, CloseIcon } from "@/components/ui/Icons";
 import { nav, site } from "@/lib/site";
@@ -31,10 +31,25 @@ export function AnnounceBar() {
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const [condensed, setCondensed] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const next = window.scrollY > 80;
+      setCondensed((prev) => (prev === next ? prev : next));
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-paper/95 backdrop-blur">
-      <div className="mx-auto flex max-w-7xl items-center gap-8 px-6 py-3.5">
+      <div
+        className={`mx-auto flex max-w-7xl items-center gap-8 px-6 transition-[padding] duration-200 ease-out ${
+          condensed ? "py-3" : "py-[18px]"
+        }`}
+      >
         <Link href="/" className="shrink-0" aria-label={`${site.name} home`}>
           <Image
             src="/logo-full.png"
@@ -42,7 +57,9 @@ export function SiteHeader() {
             width={1600}
             height={533}
             priority
-            className="h-10 w-auto"
+            className={`w-auto transition-[height] duration-200 ease-out ${
+              condensed ? "h-[34px]" : "h-[42px]"
+            }`}
           />
         </Link>
 

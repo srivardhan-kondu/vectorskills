@@ -12,7 +12,14 @@ export const metadata: Metadata = {
     "Join the VectorSkills waitlist for founder pricing, a free recorded session and the full syllabus before anyone else.",
 };
 
-export default function WaitlistPage() {
+export default async function WaitlistPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ ref?: string }>;
+}) {
+  const { ref } = await searchParams;
+  const referredBy = typeof ref === "string" ? ref.trim().toUpperCase() : "";
+
   return (
     <main className="bg-paper">
       <header className="flex flex-wrap items-center justify-between gap-6 px-6 py-5">
@@ -37,7 +44,7 @@ export default function WaitlistPage() {
             <span className="block h-2 w-2 rounded-full bg-brand" />
             {site.cohort.label} · launching {site.cohort.launchMonth}
           </Pill>
-          <WaitlistForm />
+          <WaitlistForm referredBy={referredBy} />
         </div>
 
         <div className="min-w-[320px] flex-[1_1_400px]">

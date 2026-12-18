@@ -3,17 +3,32 @@
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/Button";
+import { useCountUp } from "@/hooks/useCountUp";
 import { site } from "@/lib/site";
 
 type State = "idle" | "submitting" | "done" | "error";
+
+type SignupResult = {
+  position: number | null;
+  referralCode: string | null;
+  alreadyRegistered: boolean;
+};
 
 const field =
   "w-full rounded-btn border-2 border-line-strong bg-paper-raised px-4 py-3.5 text-base text-ink placeholder:text-ink-muted focus:border-ink";
 const label = "mb-1.5 block text-[13px] font-bold text-ink";
 
-export function WaitlistForm() {
+export function WaitlistForm({ referredBy = "" }: { referredBy?: string }) {
   const [state, setState] = useState<State>("idle");
   const [message, setMessage] = useState("");
+  const [result, setResult] = useState<SignupResult | null>(null);
+  const [copied, setCopied] = useState(false);
+
+  const animatedPosition = useCountUp(
+    result?.position ?? null,
+    state === "done" && result?.position !== null,
+    600,
+  );
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -21,6 +36,9 @@ export function WaitlistForm() {
     setMessage("");
 
     const data = Object.fromEntries(new FormData(event.currentTarget));
+    if (referredBy) {
+      data.referredBy = referredBy;
+    }
 
     try {
       const res = await fetch("/api/waitlist", {
@@ -28,7 +46,15 @@ export function WaitlistForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
       });
-      if (!res.ok) throw new Error((await res.json())?.error ?? "Request failed");
+      const json = await res.json();
+      if (!res.ok) throw new Error(json?.error ?? "Request failed");
+
+      setResult({
+        position: typeof json.position === "number" ? json.position : null,
+        referralCode:
+          typeof json.referralCode === "string" ? json.referralCode : null,
+        alreadyRegistered: Boolean(json.alreadyRegistered),
+      });
       setState("done");
     } catch (err) {
       setState("error");
@@ -39,18 +65,25 @@ export function WaitlistForm() {
   }
 
   if (state === "done") {
+    const shareCode = result?.referralCode ?? "[CODE]";
+    const referralUrl = `vectorskills.in/r/${shareCode}`;
+
     return (
       <div className="max-w-[520px]">
         <h1 className="mb-4.5 text-5xl leading-[1.08] font-extrabold">
-          You&apos;re on the list.
+          {result?.alreadyRegistered
+            ? "You're already on the list."
+            : "You're on the list."}
         </h1>
 
-        <div className="mb-6 rounded-card border-2 border-ink bg-paper-raised p-7 shadow-stamp-soft">
+        <div className="waitlist-stamp-in mb-6 rounded-card border-2 border-ink bg-paper-raised p-7 shadow-stamp-soft">
           <p className="mb-1.5 text-[13px] font-bold tracking-[0.08em] text-brand-strong uppercase">
             Your place
           </p>
-          <p className="mb-4.5 text-[44px] font-extrabold tracking-tight text-ink">
-            #[NN]
+          <p className="mb-4.5 text-[44px] font-extrabold tracking-tight text-ink tabular-nums">
+            {result?.position !== null && result?.position !== undefined
+              ? `#${animatedPosition}`
+              : "#[NN]"}
           </p>
           <p className="mb-4.5 text-base leading-6 text-ink-body">
             We&apos;ll email you the full syllabus today and a free recorded
@@ -65,14 +98,19 @@ export function WaitlistForm() {
             <input
               readOnly
               aria-label="Your referral link"
-              value="vectorskills.in/r/[CODE]"
+              value={referralUrl}
               className={`${field} min-w-0 flex-[999_1_240px] bg-paper-sunken`}
             />
             <Button
-              onClick={() => navigator.clipboard?.writeText("vectorskills.in/r/[CODE]")}
+              type="button"
+              onClick={() => {
+                navigator.clipboard?.writeText(`https://${referralUrl}`);
+                setCopied(true);
+                setTimeout(() => setCopied(false), 1800);
+              }}
               size="sm"
             >
-              Copy
+              {copied ? "Copied" : "Copy"}
             </Button>
           </div>
         </div>

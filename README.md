@@ -38,7 +38,8 @@ Requires Node 18.18+ (tested on Node 22).
 | `/waitlist` | The "launching soon" capture page, with a success state |
 | `/dashboard` | Logged-in student view — continue card, up next, portfolio, progress ring |
 | `/learn/[slug]` | Lesson player — video shell, notes / code / Q&A tabs, week outline |
-| `/api/waitlist` | `POST` endpoint behind the waitlist form |
+| `/admin` | Password-gated admin dashboard — view, filter, update, and export Neon DB student registrations |
+| `/api/waitlist` | `POST` endpoint behind the waitlist form (persists to Neon when `DATABASE_URL` is set) |
 
 ---
 
@@ -125,7 +126,7 @@ Replace the forward with a database write when you have one. Rate limiting is
 ## Deploying
 
 Works on Vercel with no configuration: push the repo, import it, set
-`WAITLIST_WEBHOOK_URL` and `NEXT_PUBLIC_SITE_URL`, deploy. Any Node host that
+`DATABASE_URL` (Neon Postgres), `ADMIN_PASSWORD`, `WAITLIST_WEBHOOK_URL` (optional), and `NEXT_PUBLIC_SITE_URL`, then deploy. Any Node host that
 runs `npm run build && npm run start` works too.
 
 ---

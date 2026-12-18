@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
+import { Button } from "@/components/ui/Button";
+import { Reveal } from "@/components/ui/Motion";
 import { Card, Scribble, SectionLabel } from "@/components/ui/Primitives";
 import { PricingPlans } from "@/components/sections/PricingPlans";
 import { ComparisonTable } from "@/components/sections/ComparisonTable";
@@ -46,19 +47,22 @@ export default function PricingPage() {
         </section>
 
         <section className="bg-brand px-6 py-18 text-center">
-          <h2 className="mb-3 text-4xl leading-tight font-extrabold tracking-tight lg:text-[42px]">
-            Still deciding? Sit in on a session.
-          </h2>
-          <p className="mb-7 text-[17px] text-ink/85">
-            Join the waitlist and we&apos;ll send you one full recorded session
-            from week 1 — no card, no call.
-          </p>
-          <Link
+          <Reveal>
+            <h2 className="mb-3 text-4xl leading-tight font-extrabold tracking-tight lg:text-[42px]">
+              Still deciding? Sit in on a session.
+            </h2>
+            <p className="mb-7 text-[17px] text-ink/85">
+              Join the waitlist and we&apos;ll send you one full recorded session
+              from week 1 — no card, no call.
+            </p>
+          </Reveal>
+          <Button
             href="/waitlist"
-            className="inline-block rounded-btn border-2 border-ink bg-ink px-9 py-4 text-[17px] font-bold text-paper no-underline hover:bg-black"
+            variant="dark"
+            className="px-9 py-4 text-[17px]"
           >
             Send me a session
-          </Link>
+          </Button>
           <p className="mt-4">
             <Scribble className="text-ink">judge it for yourself</Scribble>
           </p>

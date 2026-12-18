@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/Button";
+import { Reveal } from "@/components/ui/Motion";
 import { SectionLabel } from "@/components/ui/Primitives";
 import { site } from "@/lib/site";
 
@@ -18,10 +19,12 @@ export function Mentor() {
         </div>
 
         <div className="min-w-0 flex-[999_1_520px]">
-          <SectionLabel>Who teaches you</SectionLabel>
-          <h2 className="mb-4 text-4xl leading-tight font-extrabold">
-            {site.mentor.name}
-          </h2>
+          <Reveal>
+            <SectionLabel>Who teaches you</SectionLabel>
+            <h2 className="mb-4 text-4xl leading-tight font-extrabold">
+              {site.mentor.name}
+            </h2>
+          </Reveal>
           <p className="mb-4 text-[17px] leading-8 text-ink-body">
             {site.mentor.bio}
           </p>

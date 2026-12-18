@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { AppHeader } from "@/components/layout/AppHeader";
 import { Button } from "@/components/ui/Button";
-import { Card } from "@/components/ui/Primitives";
-import { Scribble } from "@/components/ui/Primitives";
+import { AnimatedProgressBar, ProgressRing } from "@/components/ui/Motion";
+import { Card, Scribble } from "@/components/ui/Primitives";
 import { projects } from "@/lib/content";
 import { lesson, statusLabels, statusStyles, upNext } from "@/lib/dashboard";
 import { site } from "@/lib/site";
@@ -54,10 +54,7 @@ export default function DashboardPage() {
                 aria-label="Course progress"
                 className="mb-4.5 h-2.5 max-w-[420px] overflow-hidden rounded-full bg-line-dark"
               >
-                <div
-                  className="h-full bg-brand"
-                  style={{ width: `${lesson.courseProgress}%` }}
-                />
+                <AnimatedProgressBar value={lesson.courseProgress} />
               </div>
               <Button href={`/learn/${lesson.slug}`}>Resume lesson →</Button>
             </div>
@@ -152,31 +149,10 @@ export default function DashboardPage() {
             <p className="mb-4 text-xs font-bold tracking-[0.1em] text-brand-strong uppercase">
               {site.cohort.label} progress
             </p>
-            <svg
-              viewBox="0 0 150 150"
-              className="mx-auto mb-4 block h-[150px] w-[150px]"
-              role="img"
-              aria-label={`${lesson.courseProgress} percent of the course complete`}
-            >
-              <circle cx="75" cy="75" r="62" fill="none" stroke="#F6EFE7" strokeWidth="16" />
-              <circle
-                cx="75"
-                cy="75"
-                r="62"
-                fill="none"
-                stroke="#F87000"
-                strokeWidth="16"
-                strokeLinecap="round"
-                strokeDasharray={`${(389 * lesson.courseProgress) / 100} 389`}
-                transform="rotate(-90 75 75)"
-              />
-              <text x="75" y="80" textAnchor="middle" className="fill-ink text-[34px] font-extrabold">
-                {lesson.courseProgress}%
-              </text>
-              <text x="75" y="101" textAnchor="middle" className="fill-ink-muted text-[13px] font-semibold">
-                week 3 of {site.course.weeks}
-              </text>
-            </svg>
+            <ProgressRing
+              progress={lesson.courseProgress}
+              subtitle={`week 3 of ${site.course.weeks}`}
+            />
             <p className="text-sm leading-5 text-ink-muted">
               You&apos;re [N] days ahead of the cohort average. Keep it up.
             </p>

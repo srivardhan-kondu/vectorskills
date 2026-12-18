@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Reveal, SwooshUnderline } from "@/components/ui/Motion";
 import { CheckRow, SectionLabel } from "@/components/ui/Primitives";
 import { outcomes } from "@/lib/content";
 
@@ -17,10 +18,13 @@ export function Outcomes() {
         </div>
 
         <div className="min-w-0 flex-[999_1_520px]">
-          <SectionLabel>What you walk out with</SectionLabel>
-          <h2 className="mb-7 text-4xl leading-tight font-extrabold lg:text-[44px]">
-            Proof, not a PDF
-          </h2>
+          <Reveal className="mb-7">
+            <SectionLabel>What you walk out with</SectionLabel>
+            <h2 className="text-4xl leading-tight font-extrabold lg:text-[44px]">
+              Proof, not a PDF
+            </h2>
+            <SwooshUnderline />
+          </Reveal>
           <ul className="flex flex-col gap-4.5">
             {outcomes.map((item) => (
               <CheckRow key={item.title} title={item.title} detail={item.detail} />

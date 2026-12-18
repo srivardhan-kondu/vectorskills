@@ -1,5 +1,6 @@
 "use client";
 
+import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { CheckIcon } from "@/components/ui/Icons";
@@ -29,6 +30,55 @@ const collegeFeatures = [
   "Invoice, MoU and GST handled",
 ];
 
+/**
+ * Rolls each changing digit/character vertically when billing mode toggles.
+ * Honors reducedMotion via parent <MotionConfig reducedMotion="user">.
+ */
+function RollingPrice({
+  value,
+  direction,
+}: {
+  value: string;
+  direction: 1 | -1;
+}) {
+  const chars = Array.from(value);
+
+  return (
+    <span className="inline-flex items-baseline tabular-nums" aria-label={value}>
+      {chars.map((char, idx) => {
+        const isDigitOrVar = /[0-9A-Z[\]]/.test(char);
+        if (!isDigitOrVar) {
+          return (
+            <span key={`sep-${idx}-${char}`} aria-hidden="true">
+              {char}
+            </span>
+          );
+        }
+        return (
+          <span
+            key={`slot-${idx}`}
+            aria-hidden="true"
+            className="relative inline-block overflow-hidden align-bottom"
+          >
+            <AnimatePresence mode="popLayout" initial={false}>
+              <motion.span
+                key={`${idx}-${char}-${value}`}
+                initial={{ y: direction * 18, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                exit={{ y: direction * -18, opacity: 0 }}
+                transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                className="inline-block"
+              >
+                {char}
+              </motion.span>
+            </AnimatePresence>
+          </span>
+        );
+      })}
+    </span>
+  );
+}
+
 export function PricingPlans() {
   const [emi, setEmi] = useState(false);
 
@@ -45,8 +95,10 @@ export function PricingPlans() {
     ? `× ${site.pricing.emiMonths} months · 0% interest · founder price`
     : `one payment · founder price, ${site.cohort.label} only`;
 
+  const rollDir: 1 | -1 = emi ? 1 : -1;
+
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <div className="flex justify-center pb-8">
         <div
           role="group"
@@ -56,19 +108,33 @@ export function PricingPlans() {
           {[
             { label: "Pay once", value: false },
             { label: "No-cost EMI", value: true },
-          ].map((opt) => (
-            <button
-              key={opt.label}
-              type="button"
-              aria-pressed={emi === opt.value}
-              onClick={() => setEmi(opt.value)}
-              className={`rounded-full px-5.5 py-2.5 text-[15px] font-bold transition-colors ${
-                emi === opt.value ? "bg-brand text-ink" : "text-ink-muted"
-              }`}
-            >
-              {opt.label}
-            </button>
-          ))}
+          ].map((opt) => {
+            const active = emi === opt.value;
+            return (
+              <button
+                key={opt.label}
+                type="button"
+                aria-pressed={active}
+                onClick={() => setEmi(opt.value)}
+                className={`relative rounded-full px-5.5 py-2.5 text-[15px] font-bold transition-colors duration-150 ${
+                  active ? "text-ink" : "text-ink-muted hover:text-ink"
+                }`}
+              >
+                {active ? (
+                  <motion.span
+                    layoutId="pricing-billing-pill"
+                    transition={{
+                      type: "spring",
+                      stiffness: 420,
+                      damping: 32,
+                    }}
+                    className="absolute inset-0 rounded-full bg-brand"
+                  />
+                ) : null}
+                <span className="relative z-10">{opt.label}</span>
+              </button>
+            );
+          })}
         </div>
       </div>
 
@@ -80,7 +146,7 @@ export function PricingPlans() {
             Every recording, project brief and starter repo. You set the pace.
           </p>
           <p className="mb-0.5 text-[38px] font-extrabold tracking-tight text-ink">
-            {selfPrice}
+            <RollingPrice value={selfPrice} direction={rollDir} />
           </p>
           <p className="mb-6 text-sm text-ink-muted">{selfNote}</p>
           <Button href="/waitlist" variant="secondary" fullWidth className="mb-5">
@@ -101,7 +167,7 @@ export function PricingPlans() {
             Live sessions, a cohort channel, mentor review and placement prep.
           </p>
           <p className="mb-0.5 text-[38px] font-extrabold tracking-tight text-ink-inverse">
-            {livePrice}
+            <RollingPrice value={livePrice} direction={rollDir} />
           </p>
           <p className="mb-6 text-sm text-ink-dim">{liveNote}</p>
           <Button href="/waitlist" fullWidth className="mb-5">
@@ -128,7 +194,7 @@ export function PricingPlans() {
           <FeatureList items={collegeFeatures} />
         </Card>
       </div>
-    </>
+    </MotionConfig>
   );
 }
 

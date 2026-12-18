@@ -34,8 +34,12 @@ export const site = {
   },
 
   pricing: {
-    emiMonths: "[N]",
-    liveCohort: { oneTime: "₹[PRICE]", emi: "₹[X]/mo" },
+    emiMonths: "3",
+    liveCohort: {
+      oneTime: "₹14,999",
+      regular: "₹19,999",
+      emi: "₹5,000/mo",
+    },
     collegeMinSeats: "[NN]",
   },
 

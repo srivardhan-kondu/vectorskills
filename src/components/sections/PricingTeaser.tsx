@@ -29,12 +29,15 @@ export function PricingTeaser() {
             All 8 weeks live + recorded, mentor reviews, cohort channel and a
             placement-prep week.
           </p>
-          <p className="mb-5 text-[40px] font-extrabold tracking-tight text-ink-inverse">
-            {site.pricing.liveCohort.oneTime}
-            <span className="text-[15px] font-semibold text-ink-dim">
-              {" "}
-              or {site.pricing.liveCohort.emi}
+          <p className="mb-1 flex flex-wrap items-baseline gap-2.5 text-[40px] font-extrabold tracking-tight text-ink-inverse">
+            <span>{site.pricing.liveCohort.oneTime}</span>
+            <span className="text-lg font-semibold text-ink-dim line-through">
+              {site.pricing.liveCohort.regular}
             </span>
+          </p>
+          <p className="mb-5 text-sm font-semibold text-ink-dim">
+            First cohort founder price · or {site.pricing.liveCohort.emi} ×{" "}
+            {site.pricing.emiMonths}
           </p>
           <Button href="/pricing" fullWidth>
             Reserve my seat

@@ -86,10 +86,13 @@ export default function CoursePage() {
             <div className="min-w-[300px] flex-[1_1_340px]">
               <Card className="p-6">
                 <p className="mb-1 text-[13px] font-bold tracking-[0.08em] text-brand-strong uppercase">
-                  Founder pricing
+                  First cohort price
                 </p>
-                <p className="mb-1 text-[42px] font-extrabold tracking-tight text-ink">
-                  {site.pricing.liveCohort.oneTime}
+                <p className="mb-1 flex flex-wrap items-baseline gap-2.5 text-[42px] font-extrabold tracking-tight text-ink">
+                  <span>{site.pricing.liveCohort.oneTime}</span>
+                  <span className="text-lg font-semibold text-ink-muted line-through">
+                    {site.pricing.liveCohort.regular}
+                  </span>
                 </p>
                 <p className="mb-5 text-[15px] text-ink-muted">
                   or {site.pricing.liveCohort.emi} × {site.pricing.emiMonths} ·

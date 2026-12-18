@@ -81,8 +81,8 @@ export function PricingPlans() {
     ? site.pricing.liveCohort.emi
     : site.pricing.liveCohort.oneTime;
   const liveNote = emi
-    ? `× ${site.pricing.emiMonths} months · 0% interest · founder price`
-    : `one payment · founder price, ${site.cohort.label} only`;
+    ? `× ${site.pricing.emiMonths} months · 0% interest · founder price (reg. ${site.pricing.liveCohort.regular})`
+    : `one payment · first cohort price (regular ${site.pricing.liveCohort.regular})`;
 
   const rollDir: 1 | -1 = emi ? 1 : -1;
 
@@ -139,8 +139,13 @@ export function PricingPlans() {
           <p className="mb-5 min-h-12 text-[15px] leading-6 text-ink-soft">
             Live sessions, a cohort channel, mentor review and placement prep.
           </p>
-          <p className="mb-0.5 text-[38px] font-extrabold tracking-tight text-ink-inverse">
+          <p className="mb-0.5 flex flex-wrap items-baseline gap-2.5 text-[38px] font-extrabold tracking-tight text-ink-inverse">
             <RollingPrice value={livePrice} direction={rollDir} />
+            {!emi ? (
+              <span className="text-lg font-semibold text-ink-dim line-through">
+                {site.pricing.liveCohort.regular}
+              </span>
+            ) : null}
           </p>
           <p className="mb-6 text-sm text-ink-dim">{liveNote}</p>
           <Button href="/waitlist" fullWidth className="mb-5">

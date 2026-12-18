@@ -7,19 +7,14 @@ import { CheckIcon } from "@/components/ui/Icons";
 import { Card } from "@/components/ui/Primitives";
 import { site } from "@/lib/site";
 
-const selfFeatures = [
-  "All recordings, forever",
+const liveFeatures = [
+  "All 8 weeks of live + recorded sessions",
   "6 project briefs + starter repos",
   "API credits included",
-  "Verifiable certificate",
-];
-
-const liveFeatures = [
-  "Everything in self-paced",
-  "Live sessions twice a week",
   "Private cohort channel",
   "Two mentor reviews",
   "Demo day + placement prep",
+  "Verifiable certificate",
   "One free cohort roll-over",
 ];
 
@@ -82,15 +77,9 @@ function RollingPrice({
 export function PricingPlans() {
   const [emi, setEmi] = useState(false);
 
-  const selfPrice = emi
-    ? site.pricing.selfPaced.emi
-    : site.pricing.selfPaced.oneTime;
   const livePrice = emi
     ? site.pricing.liveCohort.emi
     : site.pricing.liveCohort.oneTime;
-  const selfNote = emi
-    ? `× ${site.pricing.emiMonths} months · 0% interest`
-    : "one payment · lifetime access";
   const liveNote = emi
     ? `× ${site.pricing.emiMonths} months · 0% interest · founder price`
     : `one payment · founder price, ${site.cohort.label} only`;
@@ -138,27 +127,11 @@ export function PricingPlans() {
         </div>
       </div>
 
-      <div className="mx-auto grid max-w-6xl items-start gap-6 px-6 pb-20 lg:grid-cols-3">
-        {/* Self-paced ------------------------------------------- */}
-        <Card className="p-8">
-          <h2 className="mb-1.5 text-[21px] font-extrabold">Self-paced</h2>
-          <p className="mb-5 min-h-12 text-[15px] leading-6 text-ink-muted">
-            Every recording, project brief and starter repo. You set the pace.
-          </p>
-          <p className="mb-0.5 text-[38px] font-extrabold tracking-tight text-ink">
-            <RollingPrice value={selfPrice} direction={rollDir} />
-          </p>
-          <p className="mb-6 text-sm text-ink-muted">{selfNote}</p>
-          <Button href="/waitlist" variant="secondary" fullWidth className="mb-5">
-            Start self-paced
-          </Button>
-          <FeatureList items={selfFeatures} />
-        </Card>
-
+      <div className="mx-auto grid max-w-4xl items-start gap-6 px-6 pb-8 lg:grid-cols-2">
         {/* Live cohort ------------------------------------------ */}
         <div className="relative rounded-card border-2 border-ink bg-ink p-8 shadow-stamp-brand">
           <span className="absolute -top-3.5 left-8 rounded-full border-2 border-ink bg-brand px-3.5 py-1 text-xs font-bold tracking-[0.06em] text-ink uppercase">
-            Founder seats
+            Batch 01 · Live cohort
           </span>
           <h2 className="mb-1.5 text-[21px] font-extrabold text-ink-inverse">
             Live cohort
@@ -194,6 +167,12 @@ export function PricingPlans() {
           <FeatureList items={collegeFeatures} />
         </Card>
       </div>
+
+      <p className="px-6 pb-16 text-center text-sm text-ink-muted">
+        {site.cohort.label} runs as a live cohort only — self-paced is not
+        offered for Batch 1. Target batch of {site.cohort.seatsTarget}, up to{" "}
+        {site.cohort.seatsTotal} seats.
+      </p>
     </MotionConfig>
   );
 }

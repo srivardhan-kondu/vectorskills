@@ -120,8 +120,8 @@ export default function CoursePage() {
                 </ul>
 
                 <p className="mt-4 text-[13px] leading-5 text-ink-muted">
-                  {site.cohort.seatsLeft} of {site.cohort.seatsTotal} seats left ·
-                  closes {site.cohort.closesOn}
+                  Target batch of {site.cohort.seatsTarget} (up to{" "}
+                  {site.cohort.seatsTotal} seats) · closes {site.cohort.closesOn}
                 </p>
               </Card>
             </div>

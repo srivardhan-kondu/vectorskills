@@ -13,33 +13,20 @@ export function PricingTeaser() {
         </h2>
         <SwooshUnderline className="mx-auto mb-3" />
         <p className="text-[17px] leading-7 text-ink-muted">
-          One payment or EMI. Same course either way.
+          Batch 01 is live cohort only — one payment or EMI, same course either way.
         </p>
       </Reveal>
 
       <div className="mx-auto grid max-w-3xl gap-6 md:grid-cols-2">
-        <Card className="p-8">
-          <h3 className="mb-1.5 text-[22px] font-extrabold">Self-paced</h3>
-          <p className="mb-4 text-[15px] leading-6 text-ink-muted">
-            All recordings, projects and templates. Learn on your own clock.
-          </p>
-          <p className="mb-5 text-[40px] font-extrabold tracking-tight text-ink">
-            {site.pricing.selfPaced.oneTime}
-          </p>
-          <Button href="/pricing" variant="secondary" fullWidth>
-            Choose self-paced
-          </Button>
-        </Card>
-
         <div className="relative rounded-card border-2 border-ink bg-ink p-8">
           <span className="absolute -top-3.5 right-6 rounded-full border-2 border-ink bg-brand px-3.5 py-1 text-xs font-bold text-ink">
-            MOST PICKED
+            BATCH 01 · LIVE
           </span>
           <h3 className="mb-1.5 text-[22px] font-extrabold text-ink-inverse">
             Live cohort
           </h3>
           <p className="mb-4 text-[15px] leading-6 text-ink-soft">
-            Everything above, plus live sessions, mentor review and a
+            All 8 weeks live + recorded, mentor reviews, cohort channel and a
             placement-prep week.
           </p>
           <p className="mb-5 text-[40px] font-extrabold tracking-tight text-ink-inverse">
@@ -53,6 +40,20 @@ export function PricingTeaser() {
             Reserve my seat
           </Button>
         </div>
+
+        <Card tone="tint" className="p-8">
+          <h3 className="mb-1.5 text-[22px] font-extrabold">College batch</h3>
+          <p className="mb-4 text-[15px] leading-6 text-ink-muted">
+            Running Cohort 01 for a department or placement cell? Target batch of{" "}
+            {site.cohort.seatsTarget}, up to {site.cohort.seatsTotal} seats.
+          </p>
+          <p className="mb-5 text-[40px] font-extrabold tracking-tight text-ink">
+            Let&apos;s talk
+          </p>
+          <Button href="/pricing#colleges" variant="secondary" fullWidth>
+            For colleges
+          </Button>
+        </Card>
       </div>
     </section>
   );

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { AppHeader } from "@/components/layout/AppHeader";
 import { Button } from "@/components/ui/Button";
 import { AnimatedProgressBar, ProgressRing } from "@/components/ui/Motion";
@@ -7,8 +8,10 @@ import { Card, Scribble } from "@/components/ui/Primitives";
 import { projects } from "@/lib/content";
 import { lesson, statusLabels, statusStyles, upNext } from "@/lib/dashboard";
 import { site } from "@/lib/site";
+import { getCurrentStudent } from "@/lib/student-auth";
 
 export const metadata: Metadata = { title: "My learning" };
+export const dynamic = "force-dynamic";
 
 const toneClasses = {
   brand: "border-brand-strong text-brand-strong",
@@ -17,21 +20,28 @@ const toneClasses = {
   success: "border-success text-success",
 } as const;
 
-export default function DashboardPage() {
+export default async function DashboardPage() {
+  const student = await getCurrentStudent();
+  if (!student) {
+    redirect("/login?next=/dashboard");
+  }
+
   const shipped = projects.filter((p) => p.status === "shipped").length;
 
   return (
     <div className="min-h-screen bg-paper-sunken">
-      <AppHeader current="My learning" />
+      <AppHeader current="My learning" student={student} />
 
       <main className="mx-auto flex max-w-7xl flex-wrap items-start gap-6 px-6 py-8">
         <div className="min-w-0 flex-[999_1_620px]">
           <h1 className="mb-1.5 text-4xl leading-tight font-extrabold">
-            Welcome back, [FIRST NAME].
+            Welcome back, {student.firstName}.
           </h1>
           <p className="mb-6 text-base text-ink-muted">
-            You&apos;re [N] lessons from finishing week 3. Demo day is in [N]
-            weeks.
+            {site.cohort.label} opens {site.cohort.startDate} · track:{" "}
+            <strong className="font-semibold text-ink">
+              {student.track || "AI Builder Track"}
+            </strong>
           </p>
 
           {/* Continue ------------------------------------------- */}

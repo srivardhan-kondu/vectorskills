@@ -18,12 +18,28 @@ export function SiteFooter() {
           <p className="mb-5 max-w-[300px] text-[15px] leading-6 text-ink-dim">
             Practical AI skills for the people about to walk into the job market.
           </p>
-          <a
-            href={`mailto:${site.email}`}
-            className="text-sm text-ink-dim hover:text-ink-inverse"
-          >
-            {site.email}
-          </a>
+          <div className="flex flex-col gap-1.5 text-sm text-ink-dim">
+            <a
+              href={`mailto:${site.email}`}
+              className="hover:text-ink-inverse"
+            >
+              {site.email}
+            </a>
+            <a
+              href={`tel:+91${site.phone}`}
+              className="hover:text-ink-inverse"
+            >
+              +91 {site.phone}
+            </a>
+            <a
+              href={site.social.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-ink-inverse"
+            >
+              Instagram: {site.social.instagramHandle}
+            </a>
+          </div>
         </div>
 
         {footerColumns.map((col) => (
@@ -51,7 +67,7 @@ export function SiteFooter() {
         <span>
           © {new Date().getFullYear()} {site.name}. {site.tagline}
         </span>
-        <span>Privacy · Terms · Refunds</span>
+        <span>Privacy · Terms</span>
       </div>
     </footer>
   );

@@ -11,7 +11,7 @@ import { promises } from "@/lib/content";
 export const metadata: Metadata = {
   title: "Pricing",
   description:
-    "One course, three ways to take it. No upsells inside, no premium-support tier, no surprise exam fee at the end.",
+    "One live cohort for Batch 01, two ways to join. No upsells inside, no premium-support tier, no surprise exam fee at the end.",
 };
 
 export default function PricingPage() {
@@ -25,8 +25,9 @@ export default function PricingPage() {
             Priced for someone who isn&apos;t earning yet
           </h1>
           <p className="text-lg leading-7 text-ink-body">
-            One course, three ways to take it. No upsells inside, no
-            &ldquo;premium support&rdquo; tier, no surprise exam fee at the end.
+            One live cohort for Batch 01 — join individually or as a college
+            batch. No upsells inside, no &ldquo;premium support&rdquo; tier, no
+            surprise exam fee at the end.
           </p>
         </section>
 

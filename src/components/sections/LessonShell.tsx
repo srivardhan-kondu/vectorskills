@@ -9,7 +9,7 @@ import { LessonTabs } from "@/components/sections/LessonTabs";
 import { lesson } from "@/lib/dashboard";
 import { site } from "@/lib/site";
 
-export function LessonShell() {
+export function LessonShell({ initials }: { initials?: string }) {
   const [completed, setCompleted] = useState(false);
 
   const doneCount = completed ? 3 : 2;
@@ -31,6 +31,15 @@ export function LessonShell() {
           <span className="text-[13px] tabular-nums text-ink-dim">
             {headerProgress}%
           </span>
+          {initials ? (
+            <Link
+              href="/profile"
+              aria-label="My profile"
+              className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-paper bg-brand text-xs font-extrabold text-ink no-underline"
+            >
+              {initials}
+            </Link>
+          ) : null}
         </div>
       </header>
 

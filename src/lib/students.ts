@@ -221,6 +221,55 @@ export async function listStudents(filters?: {
   };
 }
 
+export async function getStudentByEmail(
+  email: string,
+): Promise<StudentRecord | null> {
+  await ensureStudentsSchema();
+  const sql = getSql();
+  const normalized = email.trim().toLowerCase();
+  const rows = (await sql`
+    SELECT * FROM students WHERE email = ${normalized} LIMIT 1
+  `) as StudentRow[];
+  return rows[0] ? mapRow(rows[0]) : null;
+}
+
+export async function getStudentById(
+  id: number,
+): Promise<StudentRecord | null> {
+  await ensureStudentsSchema();
+  const sql = getSql();
+  const rows = (await sql`
+    SELECT * FROM students WHERE id = ${id} LIMIT 1
+  `) as StudentRow[];
+  return rows[0] ? mapRow(rows[0]) : null;
+}
+
+export async function updateStudentProfile(
+  id: number,
+  patch: { name?: string; college?: string; stage?: string; track?: string },
+): Promise<StudentRecord | null> {
+  await ensureStudentsSchema();
+  const sql = getSql();
+  const name = typeof patch.name === "string" ? patch.name.trim() : null;
+  const hasCollege = typeof patch.college === "string";
+  const hasStage = typeof patch.stage === "string";
+  const hasTrack = typeof patch.track === "string";
+
+  const rows = (await sql`
+    UPDATE students
+    SET
+      name = COALESCE(NULLIF(${name}, ''), name),
+      college = CASE WHEN ${hasCollege} THEN ${(patch.college ?? "").trim()} ELSE college END,
+      stage = CASE WHEN ${hasStage} THEN ${(patch.stage ?? "").trim()} ELSE stage END,
+      track = CASE WHEN ${hasTrack} THEN ${(patch.track ?? "").trim()} ELSE track END,
+      updated_at = NOW()
+    WHERE id = ${id}
+    RETURNING *
+  `) as StudentRow[];
+
+  return rows[0] ? mapRow(rows[0]) : null;
+}
+
 export async function updateStudent(
   id: number,
   patch: { status?: StudentStatus; notes?: string },

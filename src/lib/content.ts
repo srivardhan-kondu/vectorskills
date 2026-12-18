@@ -46,7 +46,10 @@ export const stats = [
   { value: `${site.course.weeks} weeks`, label: "Start to shipped capstone" },
   { value: `${site.course.projects} projects`, label: "Deployed, documented, yours" },
   { value: `${site.course.hoursPerWeek} hrs/week`, label: "Built around placement season" },
-  { value: `${site.cohort.seatsTotal} seats`, label: `${site.cohort.label}, founder pricing` },
+  {
+    value: `${site.cohort.seatsTotal} seats`,
+    label: `${site.cohort.label} max · target ${site.cohort.seatsTarget} builders`,
+  },
 ];
 
 export type Project = {
@@ -261,9 +264,9 @@ export const tools = [
 
 export const promises = [
   {
-    title: "Seven days to change your mind",
+    title: "See a real session before you join",
     detail:
-      "Take the first week. If it isn't what you expected, write to us and we refund in full — no form, no exit interview.",
+      "Join the waitlist and we'll send you one full recorded session from week 1 — judge the teaching yourself before Cohort 01 opens.",
   },
   {
     title: "The price you see is the price",
@@ -293,19 +296,19 @@ export const waitlistPerks = [
 ];
 
 export const comparison = {
-  columns: ["Self-paced", "Live cohort", "College batch"],
+  columns: ["Live cohort", "College batch"],
   rows: [
-    { feature: "All 8 weeks of recordings", values: ["Yes", "Yes", "Yes"] },
-    { feature: "6 project briefs + starter repos", values: ["Yes", "Yes", "Yes"] },
-    { feature: "API credits for the course", values: ["Yes", "Yes", "Yes"] },
-    { feature: "Live sessions, twice a week", values: ["—", "Yes", "Yes"] },
-    { feature: "Private cohort channel with mentors", values: ["—", "Yes", "Yes"] },
-    { feature: "Two mentor reviews on your capstone", values: ["—", "Yes", "Yes"] },
-    { feature: "Demo day in front of the cohort", values: ["—", "Yes", "Yes"] },
-    { feature: "Placement-prep week + resume review", values: ["—", "Yes", "Yes"] },
-    { feature: "Verifiable certificate linked to your projects", values: ["Yes", "Yes", "Yes"] },
-    { feature: "Free roll-over to the next cohort", values: ["—", "Once", "Once"] },
-    { feature: "Faculty dashboard & batch reporting", values: ["—", "—", "Yes"] },
+    { feature: "All 8 weeks of live + recorded sessions", values: ["Yes", "Yes"] },
+    { feature: "6 project briefs + starter repos", values: ["Yes", "Yes"] },
+    { feature: "API credits for the course", values: ["Yes", "Yes"] },
+    { feature: "Live sessions, twice a week", values: ["Yes", "Yes"] },
+    { feature: "Private cohort channel with mentors", values: ["Yes", "Yes"] },
+    { feature: "Two mentor reviews on your capstone", values: ["Yes", "Yes"] },
+    { feature: "Demo day in front of the cohort", values: ["Yes", "Yes"] },
+    { feature: "Placement-prep week + resume review", values: ["Yes", "Yes"] },
+    { feature: "Verifiable certificate linked to your projects", values: ["Yes", "Yes"] },
+    { feature: "Free roll-over to the next cohort", values: ["Once", "Once"] },
+    { feature: "Faculty dashboard & batch reporting", values: ["—", "Yes"] },
   ],
 };
 

@@ -2,13 +2,10 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { LessonShell } from "@/components/sections/LessonShell";
 import { lesson } from "@/lib/dashboard";
+import { getCurrentStudent } from "@/lib/student-auth";
 
 export const metadata: Metadata = { title: lesson.title };
-
-/** Only one lesson is wired up in this starter. Add more to lib/dashboard.ts. */
-export function generateStaticParams() {
-  return [{ slug: lesson.slug }];
-}
+export const dynamic = "force-dynamic";
 
 export default async function LessonPage({
   params,
@@ -18,5 +15,6 @@ export default async function LessonPage({
   const { slug } = await params;
   if (slug !== lesson.slug) notFound();
 
-  return <LessonShell />;
+  const student = await getCurrentStudent();
+  return <LessonShell initials={student?.initials} />;
 }

@@ -16,7 +16,7 @@ export function ComparisonTable() {
             <tr>
               <th
                 scope="col"
-                className="w-2/5 bg-ink px-5 py-4 text-left text-[13px] font-bold tracking-[0.06em] text-ink-inverse uppercase"
+                className="w-1/2 bg-ink px-5 py-4 text-left text-[13px] font-bold tracking-[0.06em] text-ink-inverse uppercase"
               >
                 What you get
               </th>
@@ -24,8 +24,8 @@ export function ComparisonTable() {
                 <th
                   key={col}
                   scope="col"
-                  className={`w-1/5 px-5 py-4 text-left text-[13px] font-bold tracking-[0.06em] text-ink-inverse uppercase ${
-                    i === 1 ? "bg-brand-strong" : "bg-ink"
+                  className={`w-1/4 px-5 py-4 text-left text-[13px] font-bold tracking-[0.06em] text-ink-inverse uppercase ${
+                    i === 0 ? "bg-brand-strong" : "bg-ink"
                   }`}
                 >
                   {col}
@@ -49,7 +49,7 @@ export function ComparisonTable() {
                     <td
                       key={`${row.feature}-${c}`}
                       className={`px-5 py-4 text-[15px] leading-[22px] ${border} ${
-                        c === 1 ? "bg-brand-tint font-bold text-ink" : ""
+                        c === 0 ? "bg-brand-tint font-bold text-ink" : ""
                       } ${value === "—" ? "text-ink-muted" : ""}`}
                     >
                       {value}

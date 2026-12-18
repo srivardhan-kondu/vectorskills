@@ -15,8 +15,8 @@ export function AnnounceBar() {
           {site.cohort.label}
         </span>
         <span>
-          Doors open <strong>{site.cohort.startDate}</strong> · only{" "}
-          {site.cohort.seatsTotal} founder seats
+          Doors open <strong>{site.cohort.startDate}</strong> · batch of{" "}
+          {site.cohort.seatsTarget}–{site.cohort.seatsTotal} seats
         </span>
         <Link
           href="/waitlist"
@@ -77,7 +77,7 @@ export function SiteHeader() {
 
         <div className="hidden items-center gap-5 md:flex">
           <Link
-            href="/dashboard"
+            href="/login"
             className="text-[15px] font-semibold text-ink hover:text-brand-strong"
           >
             Log in
@@ -109,7 +109,7 @@ export function SiteHeader() {
           className="border-t border-line bg-paper px-6 py-4 md:hidden"
         >
           <ul className="flex flex-col gap-1">
-            {[...nav, { label: "Log in", href: "/dashboard" }].map((item) => (
+            {[...nav, { label: "Log in", href: "/login" }].map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}

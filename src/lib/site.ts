@@ -11,15 +11,17 @@ export const site = {
   description:
     "Practical, hands-on AI learning for final-year students and fresh grads. Eight weeks, six deployed projects, one portfolio that gets replies.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://vectorskills.in",
-  email: "hello@vectorskills.in",
+  email: "Verticalskills01@gmail.com",
+  phone: "9652886208",
 
   cohort: {
     label: "Cohort 01",
-    startDate: "[COHORT START DATE]",
-    launchMonth: "[MONTH YEAR]",
-    closesOn: "[DATE]",
-    seatsTotal: "[NN]",
-    seatsLeft: "[NN]",
+    startDate: "23 Jan 2027",
+    launchMonth: "Jan 2027",
+    closesOn: "20 Jan 2027",
+    seatsTarget: 25,
+    seatsTotal: "60",
+    seatsLeft: "60",
     earlyAccessDays: "[N]",
     scholarshipSeats: "[NN]",
   },
@@ -33,7 +35,6 @@ export const site = {
 
   pricing: {
     emiMonths: "[N]",
-    selfPaced: { oneTime: "₹[PRICE]", emi: "₹[X]/mo" },
     liveCohort: { oneTime: "₹[PRICE]", emi: "₹[X]/mo" },
     collegeMinSeats: "[NN]",
   },
@@ -47,7 +48,8 @@ export const site = {
 
   social: {
     linkedin: "#",
-    instagram: "#",
+    instagram: "https://instagram.com/VerticalSkills01",
+    instagramHandle: "@VerticalSkills01",
     youtube: "#",
     github: "#",
   },
